@@ -7,7 +7,7 @@
 <meta name="description" content="Julia 中文社区：国内镜像、中文文档与社区交流。">
 <meta property="og:title" content="Julia 中文社区">
 <meta property="og:description" content="Julia 中文社区：国内镜像、中文文档与社区交流。">
-<meta property="og:image" content="https://cn.julialang.org/assets/julia-open-graph.png">
+<meta property="og:image" content="https://cn.julialang.org/assets/julia-open-graph.jpg">
 <link rel="icon" href="favicon.ico">
 <style>
   :root {
@@ -66,7 +66,7 @@
 </header>
 <main>
 
-  <h2>安装 Julia</h2>
+  <h2 id="install">安装 Julia</h2>
   <p>官方推荐使用 <a href="https://github.com/JuliaLang/juliaup">juliaup</a> 安装和管理 Julia 版本。设置 <code>JULIAUP_SERVER</code> 后，Julia 将从国内镜像下载：</p>
   <p><strong>macOS / Linux</strong></p>
 <pre><code>export JULIAUP_SERVER=https://mirrors.tuna.tsinghua.edu.cn/julia-releases/
@@ -76,7 +76,7 @@ curl -fsSL https://install.julialang.org | sh</code></pre>
 [Environment]::SetEnvironmentVariable("JULIAUP_SERVER", $env:JULIAUP_SERVER, "User")
 winget install --name Julia --id 9NJNWW8PVKMN -e -s msstore</code></pre>
 
-  <h2>包管理器镜像</h2>
+  <h2 id="mirrors">包管理器镜像</h2>
   <p>设置 <code>JULIA_PKG_SERVER</code> 环境变量即可让 <code>Pkg</code> 从国内镜像下载注册表和包：</p>
   <p><strong>macOS / Linux</strong></p>
 <pre><code>export JULIA_PKG_SERVER=https://mirrors.pku.edu.cn/julia</code></pre>
@@ -84,6 +84,7 @@ winget install --name Julia --id 9NJNWW8PVKMN -e -s msstore</code></pre>
 <pre><code>$env:JULIA_PKG_SERVER = "https://mirrors.pku.edu.cn/julia"
 [Environment]::SetEnvironmentVariable("JULIA_PKG_SERVER", $env:JULIA_PKG_SERVER, "User")</code></pre>
   <p class="note">在 macOS / Linux 上，请把上面的 <code>export</code> 两行（<code>JULIAUP_SERVER</code> 和 <code>JULIA_PKG_SERVER</code>）写入 shell 配置文件（如 <code>~/.bashrc</code>、<code>~/.zshrc</code>），否则新开的终端不会使用镜像。也可以在 <code>~/.julia/config/startup.jl</code> 中写入 <code>ENV["JULIA_PKG_SERVER"] = "https://mirrors.pku.edu.cn/julia"</code>。</p>
+  <p class="note">设置后可以在 Julia 中运行 <code>versioninfo()</code>，确认输出的 Environment 部分列出了 <code>JULIA_PKG_SERVER</code>。如果在设置镜像之前通过 git 安装过 General 注册表（<code>~/.julia/registries/General</code> 下有 <code>.git</code> 目录），Pkg 仍会从 GitHub 更新它；请在 Pkg 模式（按 <code>]</code> 进入）下运行 <code>registry rm General</code> 和 <code>registry add General</code>，改为从镜像安装。</p>
 
   <p>包服务器镜像（<code>JULIA_PKG_SERVER</code>）：</p>
   <ul>
@@ -99,19 +100,19 @@ winget install --name Julia --id 9NJNWW8PVKMN -e -s msstore</code></pre>
   </ul>
   <p class="note">镜像相关问题欢迎在<a href="https://discourse.juliacn.com/">中文论坛</a>提问。</p>
 
-  <h2>学习与文档</h2>
+  <h2 id="learn">学习与文档</h2>
   <ul>
-    <li><a href="https://docs.juliacn.com/">Julia 中文文档</a>（由 <a href="https://github.com/JuliaCN/JuliaZH.jl">JuliaZH.jl</a> 翻译维护）</li>
-    <li><a href="https://cn.julialang.org/JuliaDataScience/">Julia 数据科学</a>（开源书籍 <a href="https://juliadatascience.io">Julia Data Science</a> 的中文版）</li>
+    <li><a href="https://cn.julialang.org/JuliaZH.jl/latest/">Julia 中文文档</a>（由 <a href="https://github.com/JuliaCN/JuliaZH.jl">JuliaZH.jl</a> 翻译维护）</li>
+    <li><a href="https://cn.julialang.org/JuliaDataScience/">Julia 数据科学</a>（开源书籍 <a href="https://www.juliadatascience.io/">Julia Data Science</a> 的中文版）</li>
     <li><a href="https://github.com/hyper0x/JuliaBasics">《Julia 编程基础》</a>（郝林著，开源版本）</li>
     <li><a href="https://docs.julialang.org/">Julia 官方英文文档</a>（最新版本）</li>
     <li><a href="https://julialang.org/learning/">官方学习资源</a></li>
   </ul>
 
-  <h2>社区交流</h2>
+  <h2 id="community">社区交流</h2>
   <ul>
     <li><a href="https://discourse.juliacn.com/">Julia 中文论坛</a></li>
-    <li>QQ 群：316628299（1 群，已满）、933618047（2 群）</li>
+    <li>QQ 群：933618047</li>
     <li><a href="https://space.bilibili.com/356692611">Bilibili：Julia 中文社区</a></li>
     <li><a href="https://www.zhihu.com/topic/19678370/hot">知乎：“Julia（编程语言）” 话题</a></li>
     <li><a href="https://cn.julialang.org/meetup-website/">JuliaCN 见面会</a> · <a href="https://github.com/JuliaCN/MeetUpMaterials">往期资料</a></li>
