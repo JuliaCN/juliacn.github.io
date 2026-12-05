@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>页面不存在 · Julia 中文社区</title>
 <meta http-equiv="refresh" content="5; url=/">
+<script>
+  // 旧站页面直接跳到首页对应的小节，其余路径 5 秒后返回首页。
+  (function () {
+    var p = location.pathname;
+    var map = [
+      [/^\/downloads?(\/|\.html|$)/, "install"],
+      [/^\/learning(\/|$)/, "learn"],
+      [/^\/community(\/|$)/, "community"]
+    ];
+    for (var i = 0; i < map.length; i++) {
+      if (map[i][0].test(p)) { location.replace("/#" + map[i][1]); return; }
+    }
+  })();
+</script>
 <link rel="icon" href="/favicon.ico">
 <style>
   body { margin: 0; background: #fff; color: #1a1a1a; font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
