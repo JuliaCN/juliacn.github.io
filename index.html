@@ -100,10 +100,23 @@ winget install --name Julia --id 9NJNWW8PVKMN -e -s msstore</code></pre>
   </ul>
   <p class="note">镜像相关问题欢迎在<a href="https://discourse.juliacn.com/">中文论坛</a>提问。</p>
 
+  <h2 id="faq">常见网络问题</h2>
+  <p><strong>需要通过代理上网</strong></p>
+  <p>Pkg 下载注册表、包和 artifact 时会使用 <code>http_proxy</code>、<code>https_proxy</code> 和 <code>no_proxy</code> 环境变量。如果通过 git 安装包（例如 <code>Pkg.add(url="...")</code>）时连接失败，可以设置 <code>JULIA_PKG_USE_CLI_GIT=true</code>，让 Pkg 改用系统的 <code>git</code> 命令（需要已安装 git），从而使用 git 自己的代理配置（<code>git config --global http.proxy</code>）。</p>
+  <p><strong>出现 SSL 证书错误</strong></p>
+  <p>校园网或公司网络可能会用自己的证书拦截 HTTPS 连接。请向网络管理员索取根证书，并把 <code>JULIA_SSL_CA_ROOTS_PATH</code> 设为包含该根证书的证书文件路径。注意这个变量会替换 Julia 默认使用的证书，而不是在其基础上追加。不建议关闭证书验证。</p>
+  <p><strong>Python 相关的包下载很慢</strong></p>
+  <p>PythonCall（以及 macOS、Windows 上的 PyCall）默认通过 Conda 下载 Python 及其依赖，不经过上面的 Julia 镜像。如果已经装好了 Python，可以让它们直接使用：</p>
+  <ul>
+    <li>PythonCall：设置 <code>JULIA_CONDAPKG_BACKEND=Null</code>，并把 <code>JULIA_PYTHONCALL_EXE</code> 设为 Python 可执行文件的路径（不设置时使用 <code>PATH</code> 中的 Python）。</li>
+    <li>PyCall：在 Julia 中运行 <code>ENV["PYTHON"] = "Python 可执行文件的路径"</code>，再运行 <code>Pkg.build("PyCall")</code>。</li>
+  </ul>
+  <p>需要的 Python 包可以用 pip 从国内镜像安装，例如<a href="https://mirrors.tuna.tsinghua.edu.cn/help/pypi/">清华大学 TUNA 的 PyPI 镜像</a>。</p>
+
   <h2 id="learn">学习与文档</h2>
   <ul>
-    <li><a href="https://cn.julialang.org/JuliaZH.jl/latest/">Julia 中文文档</a>（由 <a href="https://github.com/JuliaCN/JuliaZH.jl">JuliaZH.jl</a> 翻译维护）</li>
-    <li><a href="https://cn.julialang.org/JuliaDataScience/">Julia 数据科学</a>（开源书籍 <a href="https://www.juliadatascience.io/">Julia Data Science</a> 的中文版）</li>
+    <li><a href="https://cn.julialang.org/JuliaZH.jl/latest/">Julia 中文文档</a>（由 <a href="https://github.com/JuliaCN/JuliaZH.jl">JuliaZH.jl</a> 翻译维护。内容只更新到 Julia 1.10，已经过时，较新版本请以下方的官方英文文档为准）</li>
+    <li><a href="https://cn.julialang.org/JuliaDataScience/">Julia 数据科学</a>（开源书籍 Julia Data Science 的中文版）</li>
     <li><a href="https://github.com/hyper0x/JuliaBasics">《Julia 编程基础》</a>（郝林著，开源版本）</li>
     <li><a href="https://docs.julialang.org/">Julia 官方英文文档</a>（最新版本）</li>
     <li><a href="https://julialang.org/learning/">官方学习资源</a></li>
